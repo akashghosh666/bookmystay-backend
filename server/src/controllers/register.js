@@ -25,13 +25,13 @@ export const registerUser = async (req, res) => {
       verifyCode
     });
 
-    // In real-world: send this code via email
+ 
     console.log(`Verification code for ${email}: ${verifyCode}`);
 
     res.status(201).json({
       message: "User registered. Use the verify code to activate account",
       user: { id: user._id, name: user.name, email: user.email, isHost: user.isHost },
-      verifyCode // for testing in Postman
+      verifyCode 
     });
   } catch (error) {
     res.status(500).json({ message: error.message });

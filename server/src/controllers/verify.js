@@ -17,7 +17,7 @@ export const verifyUser = async (req, res) => {
       return res.status(400).json({ message: "Invalid verification code" });
 
     user.isVerified = true;
-    user.verifyCode = null; // remove code after verification
+    user.verifyCode = null; 
     await user.save();
 
     res.json({ message: "User verified successfully" });
